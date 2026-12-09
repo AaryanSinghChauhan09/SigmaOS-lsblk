@@ -1,7 +1,7 @@
 [component]
 name = "SigmaOS-lsblk"
 tier = 2
-stability = "scaffold"
+stability = "stable"
 language = "rust"
 license = "GPL-3.0-or-later"
 description = "lsblk(8)-compatible block device tree lister"
@@ -12,6 +12,6 @@ provides = ["component"]
 depends_on = []
 
 [maturity]
-status = "Scaffold"
-test_evidence = "Compiles and passes AAA unit tests"
+status = "Implemented"
+test_evidence = "cargo test: sysfs scan fixture, tree order, human_size; verified vs real lsblk"
 next_milestone = "Hardware and runtime integration"
