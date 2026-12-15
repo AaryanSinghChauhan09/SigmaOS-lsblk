@@ -35,8 +35,14 @@ fn main() -> ExitCode {
     let mut output: Option<String> = None;
     for a in env::args().skip(1) {
         match a.as_str() {
-            "-h" | "--help" => { print!("{USAGE}"); return ExitCode::SUCCESS; }
-            "-V" | "--version" => { println!("lsblk 0.1.0 (SigmaOS)"); return ExitCode::SUCCESS; }
+            "-h" | "--help" => {
+                print!("{USAGE}");
+                return ExitCode::SUCCESS;
+            }
+            "-V" | "--version" => {
+                println!("lsblk 0.1.0 (SigmaOS)");
+                return ExitCode::SUCCESS;
+            }
             "-b" | "--bytes" => bytes = true,
             "-P" | "--pairs" => pairs = true,
             "-n" | "--noheadings" => nohead = true,
@@ -44,8 +50,12 @@ fn main() -> ExitCode {
             "-d" | "--nodeps" => nodeps = true,
             "-r" | "--raw" => raw = true,
             "-o" | "--output" => output = Some(env::args().nth(2).unwrap_or_default()),
-            "-a" | "--all" | "-t" | "--tree" | "-s" | "--inverse" | "-S" | "--scsi" | "-p" | "--paths" => {}
-            _ if a.starts_with('-') => { eprintln!("lsblk: invalid option: {a}"); return ExitCode::from(1); }
+            "-a" | "--all" | "-t" | "--tree" | "-s" | "--inverse" | "-S" | "--scsi" | "-p"
+            | "--paths" => {}
+            _ if a.starts_with('-') => {
+                eprintln!("lsblk: invalid option: {a}");
+                return ExitCode::from(1);
+            }
             _ => {}
         }
     }
@@ -53,7 +63,10 @@ fn main() -> ExitCode {
     let mounts = PathBuf::from("/proc/self/mounts");
     let devs = match scan(&sys_block, &mounts) {
         Ok(d) => d,
-        Err(e) => { eprintln!("lsblk: {e}"); return ExitCode::from(1); }
+        Err(e) => {
+            eprintln!("lsblk: {e}");
+            return ExitCode::from(1);
+        }
     };
     let mut list: Vec<_> = if nodeps {
         devs.iter().filter(|d| d.parent.is_none()).collect()
@@ -69,7 +82,9 @@ fn main() -> ExitCode {
     if json {
         let mut out = String::from("{\"blockdevices\":[");
         for (i, d) in list.iter().enumerate() {
-            if i > 0 { out.push(','); }
+            if i > 0 {
+                out.push(',');
+            }
             out.push_str(&format!(
                 "{{\"name\":\"{}\",\"maj:min\":\"{}:{}\",\"rm\":{},\"size\":\"{}\",\"ro\":{},\"type\":\"{}\",\"mountpoint\":\"{}\",\"fstype\":\"{}\"}}",
                 d.name, d.maj, d.min, d.removable as u8, human_size(d.sectors, bytes), d.ro as u8, d.kind, d.mountpoints, d.fstype
@@ -91,13 +106,23 @@ fn main() -> ExitCode {
     // default tree columns
     let cols: Vec<String> = match output.as_deref() {
         Some(o) => o.split(',').map(|c| c.trim().to_uppercase()).collect(),
-        None => vec!["NAME".into(), "MAJ:MIN".into(), "RM".into(), "SIZE".into(), "RO".into(), "TYPE".into(), "MOUNTPOINTS".into()],
+        None => vec![
+            "NAME".into(),
+            "MAJ:MIN".into(),
+            "RM".into(),
+            "SIZE".into(),
+            "RO".into(),
+            "TYPE".into(),
+            "MOUNTPOINTS".into(),
+        ],
     };
     if !nohead {
         println!("{}", cols.join(" "));
     }
     let ordered = if nodeps {
-        devs.iter().filter(|d| d.parent.is_none()).collect::<Vec<_>>()
+        devs.iter()
+            .filter(|d| d.parent.is_none())
+            .collect::<Vec<_>>()
     } else {
         tree_order(&devs).into_iter().map(|(_, d)| d).collect()
     };
@@ -143,7 +168,19 @@ fn main() -> ExitCode {
             };
             for (i, k) in kids.iter().enumerate() {
                 let last = i + 1 == kids.len();
-                walk(k, depth + 1, &child_prefix, last, if last { "\u{2514}\u{2500}" } else { "\u{251c}\u{2500}" }, children, rows);
+                walk(
+                    k,
+                    depth + 1,
+                    &child_prefix,
+                    last,
+                    if last {
+                        "\u{2514}\u{2500}"
+                    } else {
+                        "\u{251c}\u{2500}"
+                    },
+                    children,
+                    rows,
+                );
             }
         }
     }
@@ -151,7 +188,9 @@ fn main() -> ExitCode {
         walk(r, 0, "", i + 1 == roots.len(), "", &children, &mut rows);
     }
     for (tree_name, d) in &rows {
-        if nodeps && d.parent.is_some() { continue; }
+        if nodeps && d.parent.is_some() {
+            continue;
+        }
         let d = *d;
         let mut row = Vec::new();
         for c in &cols {

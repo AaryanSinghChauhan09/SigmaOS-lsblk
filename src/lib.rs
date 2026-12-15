@@ -58,7 +58,10 @@ pub struct BlockDevice {
 }
 
 fn read_trim(path: &Path) -> Option<String> {
-    fs::read_to_string(path).ok().map(|s| s.trim().to_string()).filter(|s| !s.is_empty())
+    fs::read_to_string(path)
+        .ok()
+        .map(|s| s.trim().to_string())
+        .filter(|s| !s.is_empty())
 }
 
 fn read_bool(path: &Path) -> Option<bool> {
@@ -183,7 +186,12 @@ pub fn tree_order(devs: &[BlockDevice]) -> Vec<(usize, &BlockDevice)> {
     }
     roots.sort_by(|a, b| a.name.cmp(&b.name));
     let mut out = Vec::new();
-    fn walk<'a>(d: &'a BlockDevice, depth: usize, children: &BTreeMap<String, Vec<&'a BlockDevice>>, out: &mut Vec<(usize, &'a BlockDevice)>) {
+    fn walk<'a>(
+        d: &'a BlockDevice,
+        depth: usize,
+        children: &BTreeMap<String, Vec<&'a BlockDevice>>,
+        out: &mut Vec<(usize, &'a BlockDevice)>,
+    ) {
         out.push((depth, d));
         if let Some(kids) = children.get(&d.name) {
             for k in kids {

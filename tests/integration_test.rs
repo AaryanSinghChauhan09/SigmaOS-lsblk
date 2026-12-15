@@ -32,7 +32,11 @@ fn fixture() -> (PathBuf, PathBuf) {
     // rotational lives under queue/ on real sysfs; emulate for sda
     fs::create_dir_all(sys.join("sda/queue")).unwrap();
     fs::write(sys.join("sda/queue/rotational"), "1\n").unwrap();
-    fs::write(&mounts, "/dev/sda2 / ext4 rw,relatime 0 0\n/dev/sda1 /boot vfat rw 0 0\n").unwrap();
+    fs::write(
+        &mounts,
+        "/dev/sda2 / ext4 rw,relatime 0 0\n/dev/sda1 /boot vfat rw 0 0\n",
+    )
+    .unwrap();
     (sys, mounts)
 }
 
