@@ -148,10 +148,11 @@ pub fn scan(sys_block: &Path, mounts_path: &Path) -> ComponentResult<Vec<BlockDe
         if d.kind == "part" {
             let mut best: Option<String> = None;
             for n in &names {
-                if n.len() < d.name.len() && d.name.starts_with(n.as_str()) {
-                    if best.as_ref().map_or(true, |b| n.len() > b.len()) {
-                        best = Some(n.clone());
-                    }
+                if n.len() < d.name.len()
+                    && d.name.starts_with(n.as_str())
+                    && best.as_ref().map_or(true, |b| n.len() > b.len())
+                {
+                    best = Some(n.clone());
                 }
             }
             d.parent = best;
