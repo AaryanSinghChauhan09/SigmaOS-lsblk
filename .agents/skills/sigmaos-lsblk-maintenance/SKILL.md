@@ -1,6 +1,6 @@
 ---
 name: sigmaos-lsblk-maintenance
-description: Maintain SigmaOS-lsblk (system): lsblk(8)-compatible block device tree lister
+description: "Maintain SigmaOS-lsblk (system): lsblk(8)-compatible block device tree lister"
 ---
 
 # SigmaOS-lsblk Maintenance & Parity Skill
