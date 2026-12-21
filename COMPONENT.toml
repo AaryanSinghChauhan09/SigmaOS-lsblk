@@ -8,7 +8,7 @@ description = "lsblk(8)-compatible block device tree lister"
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["lsblk", "sigmaos-lsblk"]
 depends_on = []
 
 [maturity]
