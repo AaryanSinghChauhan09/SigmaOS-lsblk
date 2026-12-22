@@ -6,7 +6,7 @@ lsblk(8)-compatible block device tree lister
 
 SigmaOS-lsblk is a SigmaOS component. **Language:** rust · **Tier:** 2 · **Stability:** stable
 
-**Provides:** `component`
+**Provides:** `lsblk`, `sigmaos-lsblk`
 
 **Depends on:** (none)
 
