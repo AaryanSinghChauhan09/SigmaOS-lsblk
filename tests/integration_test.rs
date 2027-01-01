@@ -3,7 +3,13 @@ use std::fs;
 use std::path::PathBuf;
 
 fn fixture() -> (PathBuf, PathBuf) {
-    let base = std::env::temp_dir().join(format!("lsblk-test-{}", std::process::id()));
+    static N: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+    let n = N.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+    let base = std::env::temp_dir().join(format!(
+        "lsblk-test-{}-{}",
+        std::process::id(),
+        n
+    ));
     let _ = fs::remove_dir_all(&base);
     let sys = base.join("sys/class/block");
     let mounts = base.join("mounts");
