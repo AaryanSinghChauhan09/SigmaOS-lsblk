@@ -89,7 +89,7 @@ Section: utils
 Priority: optional
 Depends: libc6
 Description: lsblk(8)-compatible block device tree lister
- lsblk(8)-compatible block device tree lister
+ SigmaOS component: lsblk(8)-compatible block device tree lister
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
