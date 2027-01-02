@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 //! lsblk — block device tree lister.
 
 use sigmaos_lsblk::{human_size, scan, tree_order};
